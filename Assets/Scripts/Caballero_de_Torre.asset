@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Luchador
   rasgo: Centinela
   vida: 700
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 60
   armadura: 28
   resistenciaMagica: 28
+  velocidadMovimiento: 2
   movimiento: Normal
   habilidad: "Carga: salta al enemigo m\xE1s lejano y lo aturde 1,5 s."
   trasElCombate: 

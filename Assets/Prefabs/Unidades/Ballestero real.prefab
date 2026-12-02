@@ -125,8 +125,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d5db335db1c5674aabd80774207d53d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Unidad
-  datos: {fileID: 11400000, guid: 6e712322161751a409b6f9e7ad3a4d5e, type: 2}
-  enemigo: {fileID: 0}
-  velocidad: 0
-  distanciaAtaque: 0
-  velAtaque: 0
+  datos: {fileID: 11400000, guid: 977ae2e12be08f14d89219134692cf0e, type: 2}
+  jugadorAlQuePertenece: 2

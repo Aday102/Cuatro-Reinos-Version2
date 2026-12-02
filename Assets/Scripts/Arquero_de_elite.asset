@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Tirador
   rasgo: Cosecha
   vida: 490
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 70
   armadura: 18
   resistenciaMagica: 18
+  velocidadMovimiento: 2
   movimiento: Normal
   habilidad: "Lluvia de flechas: 150 de da\xF1o a todos en 1 casilla del objetivo"
   trasElCombate: 'Ingreso '

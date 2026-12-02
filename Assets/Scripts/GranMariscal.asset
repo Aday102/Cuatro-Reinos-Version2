@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Tanque
   rasgo: Centinela
   vida: 1755
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 75
   armadura: 52
   resistenciaMagica: 47
+  velocidadMovimiento: 2
   movimiento: Lento
   habilidad: 
   trasElCombate: Instruir y Centinela 2

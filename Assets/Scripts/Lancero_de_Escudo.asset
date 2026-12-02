@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: 'Luchador '
   rasgo: Centinela
   vida: 550
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 50
   armadura: 25
   resistenciaMagica: 25
+  velocidadMovimiento: 2
   movimiento: Normal
   habilidad: 'Alza el escudo: +30 de armadura durante 4 s.'
   trasElCombate: 

@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Asesino
   rasgo: Alado
   vida: 680
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 85
   armadura: 26
   resistenciaMagica: 26
+  velocidadMovimiento: 2
   movimiento: "R\xE1pido"
   habilidad: "Zarpazo: salta a la retaguardia enemiga y hace 400 de da\xF1o."
   trasElCombate: Drenaje 1

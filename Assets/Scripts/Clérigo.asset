@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Mago
   rasgo: Linaje
   vida: 455
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 50
   armadura: 18
   resistenciaMagica: 28
+  velocidadMovimiento: 2
   movimiento: Lento
   habilidad: "Luz sagrada: 300 de da\xF1o m\xE1gico y cura igual a un aliado."
   trasElCombate: Crecer 1

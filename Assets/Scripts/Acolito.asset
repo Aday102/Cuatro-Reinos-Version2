@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Mago
   rasgo: Linaje
   vida: 360
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 40
   armadura: 15
   resistenciaMagica: 25
+  velocidadMovimiento: 2
   movimiento: Normal
   habilidad: "Bendici\xF3n: cura 150 de vida a la pila aliada m\xE1s herida."
   trasElCombate: Instruir

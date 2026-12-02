@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Tirador
   rasgo: Saqueador
   vida: 385
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 55
   armadura: 15
   resistenciaMagica: 15
+  velocidadMovimiento: 2
   movimiento: Normal
   habilidad: 'Disparo certero: 250 % de ataque a su objetivo.'
   trasElCombate: "Ingreso 1 si est\xE1 en la expedici\xF3n"

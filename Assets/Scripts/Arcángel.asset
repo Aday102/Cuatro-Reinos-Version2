@@ -17,9 +17,12 @@ MonoBehaviour:
   rol: Mago
   rasgo: Alado
   vida: 680
+  distanciaAtaque: 2
+  velocidadAtaque: 2
   ataque: 70
   armadura: 24
   resistenciaMagica: 34
+  velocidadMovimiento: 2
   movimiento: Normal
   habilidad: "Resurrecci\xF3n: revive una pila aliada ca\xEDda con 30 % de vida."
   trasElCombate: Inspirar

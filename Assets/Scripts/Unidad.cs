@@ -30,6 +30,7 @@ public class Unidad : MonoBehaviour
 
     void Start()
     {
+        
         if (datos == null)
         {
             Debug.LogError(gameObject.name + " no tiene DatosUnidades asignado");

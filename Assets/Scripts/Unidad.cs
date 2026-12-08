@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.AI; // Importamos la libreria para trabajar con el NavMeshAgent
+
 
 public class Unidad : MonoBehaviour
 {
@@ -17,6 +19,7 @@ public class Unidad : MonoBehaviour
     private float tiempoDesdeElUltimoAtaque;
     private bool muerto = false;
     private bool peleaTerminada = false;
+    private NavMeshAgent agente; // Creamos la variable que guarda el NavMeshAgent para poder usarlo. Aqui aún vale null
 
     void OnEnable()
     {
@@ -30,6 +33,8 @@ public class Unidad : MonoBehaviour
 
     void Start()
     {
+        agente = GetComponent<NavMeshAgent>(); // Aqui deja de valer null y empieza a apuntar al NavMeshAgent de la unidad.  
+        
         if (datos == null)
         {
             Debug.LogError(gameObject.name + " no tiene DatosUnidades asignado");
@@ -41,8 +46,10 @@ public class Unidad : MonoBehaviour
         ataque = datos.ataque;
         armadura = datos.armadura;
         velocidad = datos.velocidadMovimiento;
+        agente.speed = velocidad; // Le indicamos que utilice la d velocidad de la ficha de cada unidad.
         velAtaque = datos.velocidadAtaque;
         distanciaAtaque = datos.distanciaAtaque;
+        agente.stoppingDistance = distanciaAtaque - 0.2f; // Distancia a la que se quedan los personajes cuando se encuentran.
 
         Debug.Log(nombre + " (equipo " + jugadorAlQuePertenece + ") Vida: " + vidaActual + " Ataque: " + ataque + " Defensa: " + armadura);
     }
@@ -67,8 +74,10 @@ public class Unidad : MonoBehaviour
 
         if (distancia > distanciaAtaque)
         {
-            transform.position = Vector3.MoveTowards(transform.position,
-                enemigo.transform.position, velocidad * Time.deltaTime);
+            // Sustituimos el MoveTowards. 
+            // Le indicamos hacia donde tiene que moverse.
+            agente.SetDestination(enemigo.transform.position); // Posicion del enemigo.
+
         }
         else
         {

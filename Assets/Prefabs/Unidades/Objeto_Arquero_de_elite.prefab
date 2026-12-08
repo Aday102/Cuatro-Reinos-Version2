@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2135822508998186243, guid: 694d960deb42d554dba682e020da0d68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2135822508998186243, guid: 694d960deb42d554dba682e020da0d68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.35000002
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2135822508998186243, guid: 694d960deb42d554dba682e020da0d68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2135822508998186243, guid: 694d960deb42d554dba682e020da0d68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -52,7 +52,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Arquero de \xE9lite"
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4980635802530402800, guid: 694d960deb42d554dba682e020da0d68, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -72,7 +73,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 941553832496034056, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
       propertyPath: m_Name
-      value: Objetos (1) Variant
+      value: Objeto_Arquero_de_elite
       objectReference: {fileID: 0}
     - target: {fileID: 7038351383772270459, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
       propertyPath: m_LocalPosition.x
@@ -120,10 +121,32 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7038351383772270459, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4365718110216330469}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 941553832496034056, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1968737056304821784}
   m_SourcePrefab: {fileID: 100100000, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
 --- !u!4 &4560745309128035607 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7038351383772270459, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
   m_PrefabInstance: {fileID: 6838217934720664172}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6050349446496940900 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 941553832496034056, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
+  m_PrefabInstance: {fileID: 6838217934720664172}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-1968737056304821784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6050349446496940900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d5db335db1c5674aabd80774207d53d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unidad
+  datos: {fileID: 11400000, guid: 23cb3e5da1b297d448a8a4c5e58b9094, type: 2}
+  jugadorAlQuePertenece: 1

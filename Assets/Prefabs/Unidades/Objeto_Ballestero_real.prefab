@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2135822508998186243, guid: 9d2908d8bd0393943a216641391682a5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2135822508998186243, guid: 9d2908d8bd0393943a216641391682a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.05
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2135822508998186243, guid: 9d2908d8bd0393943a216641391682a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -3.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2135822508998186243, guid: 9d2908d8bd0393943a216641391682a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -52,7 +52,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ballestero real
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4980635802530402800, guid: 9d2908d8bd0393943a216641391682a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -72,7 +73,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 941553832496034056, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
       propertyPath: m_Name
-      value: Objetos (4) Variant
+      value: Objeto_Ballestero_real
       objectReference: {fileID: 0}
     - target: {fileID: 7038351383772270459, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
       propertyPath: m_LocalPosition.x
@@ -120,8 +121,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7038351383772270459, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4113411551321084820}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 941553832496034056, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1246861162252339499}
   m_SourcePrefab: {fileID: 100100000, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
+--- !u!1 &4595806735372091224 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 941553832496034056, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}
+  m_PrefabInstance: {fileID: 3663264711193267792}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-1246861162252339499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4595806735372091224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d5db335db1c5674aabd80774207d53d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unidad
+  datos: {fileID: 11400000, guid: 977ae2e12be08f14d89219134692cf0e, type: 2}
+  jugadorAlQuePertenece: 2
 --- !u!4 &6015604666212417835 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7038351383772270459, guid: 8a43d94c41252a542828b38ba1f39202, type: 3}

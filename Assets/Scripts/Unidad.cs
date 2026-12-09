@@ -20,6 +20,9 @@ public class Unidad : MonoBehaviour
     private bool muerto = false;
     private bool peleaTerminada = false;
     private NavMeshAgent agente; // Creamos la variable que guarda el NavMeshAgent para poder usarlo. Aqui aún vale null
+    public Transform barraVida; //??
+    public int vidaMax;
+    private Vector3 escalaInicialBarra; //??
 
     void OnEnable()
     {
@@ -50,6 +53,11 @@ public class Unidad : MonoBehaviour
         velAtaque = datos.velocidadAtaque;
         distanciaAtaque = datos.distanciaAtaque;
         agente.stoppingDistance = distanciaAtaque - 0.2f; // Distancia a la que se quedan los personajes cuando se encuentran.
+        vidaMax = vidaActual;
+        escalaInicialBarra = barraVida.localScale; //??
+
+        CambiarColorBarra();
+        ActualizarBarraVida();
 
         Debug.Log(nombre + " (equipo " + jugadorAlQuePertenece + ") Vida: " + vidaActual + " Ataque: " + ataque + " Defensa: " + armadura);
     }
@@ -130,12 +138,40 @@ public class Unidad : MonoBehaviour
         {
             vidaActual = 0;
             muerto = true;
+            ActualizarBarraVida();
             Debug.Log(nombre + " ha muerto");
             Destroy(gameObject);
         }
         else
         {
+            ActualizarBarraVida();
             Debug.Log(nombre + " tiene " + vidaActual + " de vida");
         }
+    }
+
+    void CambiarColorBarra()
+    {
+        Renderer render =
+        barraVida.GetComponent<Renderer>();
+
+        if (jugadorAlQuePertenece == 1)
+        {
+            render.material.color = Color.blue;
+        }
+        else
+        {
+            render.material.color = Color.red;
+        }
+    }
+
+    void ActualizarBarraVida()
+    {
+        float porcentajeVida = (float)vidaActual / vidaMax;
+
+        barraVida.localScale = new Vector3(
+            escalaInicialBarra.x,
+            escalaInicialBarra.y,
+            escalaInicialBarra.z * porcentajeVida
+        );
     }
 }

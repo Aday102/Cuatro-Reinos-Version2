@@ -24,6 +24,9 @@ public class Unidad : MonoBehaviour
     public int vidaMax;
     private Vector3 escalaInicialBarra; //??
 
+    private Vector3 posicionGuardada;
+    private Quaternion rotacionGuardada;
+
     void OnEnable()
     {
         todas.Add(this);
@@ -64,7 +67,7 @@ public class Unidad : MonoBehaviour
 
     void Update()
     {
-        if (muerto || peleaTerminada || datos == null) return;
+        if (!ColocadorTropas.enCombate || muerto || peleaTerminada || datos == null) return; // Añadimos que no se peleen mientras estamos preparandolos.
 
         if (enemigo == null || enemigo.muerto)
         {
@@ -140,7 +143,7 @@ public class Unidad : MonoBehaviour
             muerto = true;
             ActualizarBarraVida();
             Debug.Log(nombre + " ha muerto");
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
         else
         {
@@ -148,6 +151,32 @@ public class Unidad : MonoBehaviour
             Debug.Log(nombre + " tiene " + vidaActual + " de vida");
         }
     }
+
+    public bool EstaMuerto() {
+        return muerto;
+    }
+
+    public void GuardarPosicion() {
+        posicionGuardada = transform.position;
+        rotacionGuardada = transform.rotation;
+    }
+
+    public void Restaurar() {
+        gameObject.SetActive(true);
+        vidaActual = vidaMax;
+        muerto = false;
+        peleaTerminada = false;
+        enemigo = null;
+        tiempoDesdeElUltimoAtaque = 0;
+        ActualizarBarraVida();
+
+        agente.enabled = false;
+        transform.position = posicionGuardada;
+        transform.rotation = rotacionGuardada;
+        agente.enabled = true;
+    }
+
+
 
     void CambiarColorBarra()
     {

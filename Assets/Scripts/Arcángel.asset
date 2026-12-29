@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Normal
   habilidad: "Resurrecci\xF3n: revive una pila aliada ca\xEDda con 30 % de vida."
   trasElCombate: Inspirar
+  costeOro: 4

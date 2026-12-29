@@ -18,4 +18,5 @@ public class DatosUnidades : ScriptableObject
     public string movimiento;
     public string habilidad;
     public string trasElCombate;
+    public int costeOro;
 }

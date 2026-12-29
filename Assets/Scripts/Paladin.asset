@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Lento
   habilidad: 
   trasElCombate: Centinela 1
+  costeOro: 3

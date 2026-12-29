@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Normal
   habilidad: "Lluvia de flechas: 150 de da\xF1o a todos en 1 casilla del objetivo"
   trasElCombate: 'Ingreso '
+  costeOro: 2

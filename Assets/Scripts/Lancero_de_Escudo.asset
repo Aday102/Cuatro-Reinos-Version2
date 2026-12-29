@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Normal
   habilidad: 'Alza el escudo: +30 de armadura durante 4 s.'
   trasElCombate: 
+  costeOro: 1

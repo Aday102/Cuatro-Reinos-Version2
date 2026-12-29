@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Normal
   habilidad: 'Disparo certero: 250 % de ataque a su objetivo.'
   trasElCombate: "Ingreso 1 si est\xE1 en la expedici\xF3n"
+  costeOro: 1

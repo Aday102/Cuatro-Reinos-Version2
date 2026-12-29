@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Label name="labelOro" text="Oro: 10" style="font-size: 40px; color: rgb(255, 215, 0);" />
+    <!-- Diseñamos el boton -->
+    <ui:Button name="botonCombate" text="Empezar combate" style="font-size: 23px; color: rgb(176, 36, 5); align-self: center;"/>
+</ui:UXML>

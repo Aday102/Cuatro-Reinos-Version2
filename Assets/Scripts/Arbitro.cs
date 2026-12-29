@@ -4,8 +4,8 @@ using System.Collections.Generic;
 public class Arbitro : MonoBehaviour
 {
     public List<Unidad> equipoAzul = new List<Unidad>(); 
-
-    public List<Unidad> equipoRojo = new List<Unidad>(); 
+    public List<Unidad> equipoRojo = new List<Unidad>();
+    public ColocadorTropas colocador;
 
 
     void Start()
@@ -31,5 +31,10 @@ public class Arbitro : MonoBehaviour
     {
         equipoAzul.RemoveAll(u => u == null);
         equipoRojo.RemoveAll(u => u == null);
+    }
+
+    public void IniciarCombate() {
+        // Desde aqui el arbitro llama a EmpezarCombate del colocador.
+        colocador.EmpezarCombate();
     }
 }

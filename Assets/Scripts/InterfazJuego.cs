@@ -1,0 +1,32 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public class InterfazJuego : MonoBehaviour {
+    public int oro = 10;
+    private Label labelOro;
+    private Button botonCombate;
+    public Arbitro arbitro;
+
+    void OnEnable() {
+        VisualElement raiz = GetComponent<UIDocument>().rootVisualElement;
+        
+        // Buscamos el Label y el boton
+        labelOro = raiz.Q<Label>("labelOro");
+        botonCombate = raiz.Q<Button>("botonCombate");
+        
+        labelOro.text = "Oro: " + oro;
+        botonCombate.clicked += AlPulsarCombate;
+
+
+    }
+
+    void AlPulsarCombate(){
+        // Cuando se pulsa el boton le pedimos al arbitro que inicie el combate.
+        arbitro.IniciarCombate();
+        
+    }
+
+    void OnDisable(){
+        botonCombate.clicked -= AlPulsarCombate;
+    }
+}

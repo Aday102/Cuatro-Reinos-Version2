@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: "R\xE1pido"
   habilidad: "Zarpazo: salta a la retaguardia enemiga y hace 400 de da\xF1o."
   trasElCombate: Drenaje 1
+  costeOro: 3

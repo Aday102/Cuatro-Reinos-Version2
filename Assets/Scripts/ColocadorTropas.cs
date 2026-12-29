@@ -79,15 +79,16 @@ public class ColocadorTropas : MonoBehaviour {
 }
     // ---- Definimos el metodo MostrarCasillas() y EmpezarCombate() ----
     void MostrarCasillas(bool visibles) { // Recorre nuestra lista cambiando true y false.
-    foreach (GameObject casilla in tablero.casillas) {
+        foreach (GameObject casilla in tablero.casillas) {
         casilla.SetActive(visibles);
     }}
 
-    void EmpezarCombate() {
-    foreach (Unidad u in arbitro.equipoAzul) u.GuardarPosicion();
-    foreach (Unidad u in arbitro.equipoRojo) u.GuardarPosicion();
-    MostrarCasillas(false);
-    enCombate = true;
+    public void EmpezarCombate() {
+        if (enCombate) return;
+        foreach (Unidad u in arbitro.equipoAzul) u.GuardarPosicion();
+        foreach (Unidad u in arbitro.equipoRojo) u.GuardarPosicion();
+        MostrarCasillas(false);
+        enCombate = true;
     }
 
     // ---- Definimos los metodos de TodosMuertos(), ComprobarFinal(), TerminarCombate() ----

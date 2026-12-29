@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Lento
   habilidad: "Luz sagrada: 300 de da\xF1o m\xE1gico y cura igual a un aliado."
   trasElCombate: Crecer 1
+  costeOro: 2

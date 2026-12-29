@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Lento
   habilidad: 
   trasElCombate: Instruir y Centinela 2
+  costeOro: 5

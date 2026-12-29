@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Normal
   habilidad: "Bendici\xF3n: cura 150 de vida a la pila aliada m\xE1s herida."
   trasElCombate: Instruir
+  costeOro: 1

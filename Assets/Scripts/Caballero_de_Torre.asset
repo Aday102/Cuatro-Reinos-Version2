@@ -26,3 +26,4 @@ MonoBehaviour:
   movimiento: Normal
   habilidad: "Carga: salta al enemigo m\xE1s lejano y lo aturde 1,5 s."
   trasElCombate: 
+  costeOro: 2

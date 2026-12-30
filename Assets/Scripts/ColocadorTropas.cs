@@ -26,12 +26,12 @@ public class ColocadorTropas : MonoBehaviour {
 
 
         // El lanzamiento del rayo se coloca en el Update() porque se tiene que revisar en cada fotograma si se ha hecho click.
-        // 1. Creación del rayo.
+        // Creamos el rayo.
         Ray rayo = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue()); // Lo que nos indica donde esta el ratón es el 'Mouse.current.position.ReadValue()'.        
         bool haTocado = Physics.Raycast(rayo, out RaycastHit golpe);
         
         if (Mouse.current.leftButton.wasPressedThisFrame) {
-            // 2. Si el rayo choca con algo nos muestra su nombre.
+            // Si el rayo choca con algo nos muestra su nombre.
             if (haTocado && golpe.collider.TryGetComponent(out Unidad unidad)) {
                 // Si unidad es del equipo 1.
                 if (unidad.jugadorAlQuePertenece == 1) {

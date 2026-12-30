@@ -19,7 +19,7 @@ public class Tienda : MonoBehaviour {
             int indice = i;
             cartas[i].clicked += () => Comprar(indice);
         }
-        // 1. Busca botonRefrescar y apúntale el método Refrescar
+        // Buscamos botonRefrescar y le apuntamos el método Refrescar
         botonRefrescar = raiz.Q<Button>("botonRefrescar");
         botonRefrescar.clicked += Refrescar;
 
@@ -27,7 +27,7 @@ public class Tienda : MonoBehaviour {
     }
 
     void OnDisable() {
-        // 2. Desapunta Refrescar
+        // Desapuntamos Refrescar
         botonRefrescar.clicked -= Refrescar;
     }
 
@@ -36,7 +36,7 @@ public class Tienda : MonoBehaviour {
             int numero = Random.Range(0, catalogo.Count);
             ofertas[i] = catalogo[numero];
             cartas[i].SetEnabled(true);
-            // 3. Pon en cartas[i].text el nombre y el coste de la oferta
+            // Cogemos cartas[i].text y le ponemos el nombre y el coste de la oferta
             cartas[i].text = ofertas[i].datos.nombre + ", " + ofertas[i].datos.costeOro;
 
         }
@@ -53,13 +53,13 @@ public class Tienda : MonoBehaviour {
         if (ColocadorTropas.enCombate) return;
 
         Unidad oferta = ofertas[indice];
-        // 2. Si interfaz.oro es menor que el coste: Debug.Log("No hay oro suficiente") y return
+        
         if (interfaz.oro < oferta.datos.costeOro) {
             Debug.Log("No hay oro suficiente.");
             return;
         }
         GameObject casilla = BuscarHueco();
-        // 3. Si casilla es null: Debug.Log("Banquillo lleno") y return
+        
         if (casilla == null){
             Debug.Log("Banquillo lleno");
             return;

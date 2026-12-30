@@ -31,7 +31,7 @@ public class InterfazJuego : MonoBehaviour {
     }
 
     public void CambiarOro(int cantidad) {
-        // 1. Suma cantidad a oro y actualiza el texto de labelOro
+        // Sumamos la cantidad a oro y actualizamos el texto de labelOro
         oro += cantidad;
         labelOro.text = "Oro: " + oro;
     }

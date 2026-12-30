@@ -29,4 +29,12 @@ public class InterfazJuego : MonoBehaviour {
     void OnDisable(){
         botonCombate.clicked -= AlPulsarCombate;
     }
+
+    public void CambiarOro(int cantidad) {
+        // 1. Suma cantidad a oro y actualiza el texto de labelOro
+        oro += cantidad;
+        labelOro.text = "Oro: " + oro;
+    }
+
+
 }

@@ -3,4 +3,12 @@
     <ui:Label name="labelOro" text="Oro: 10" style="font-size: 40px; color: rgb(255, 215, 0);" />
     <!-- Diseñamos el boton -->
     <ui:Button name="botonCombate" text="Empezar combate" style="font-size: 23px; color: rgb(176, 36, 5); align-self: center;"/>
+    <!-- Carta1, Carta2 y Boton de refrescar -->
+    <ui:VisualElement style="flex-direction: row; justify-content: center; position: absolute; bottom: 10px; left:0; right: 0;">
+        <ui:Button name="carta0" text="Carta" style="font-size: 20px;"/>
+        <ui:Button name="carta1" text="Carta" style="font-size: 20px;"/>
+        <ui:Button name="carta2" text="Carta" style="font-size: 20px;"/>
+        <ui:Button name="botonRefrescar" text="Refrescar" style="font-size: 20px;"/>
+
+    </ui:VisualElement>
 </ui:UXML>

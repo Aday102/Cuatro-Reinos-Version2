@@ -26,6 +26,7 @@ public class Unidad : MonoBehaviour
 
     private Vector3 posicionGuardada;
     private Quaternion rotacionGuardada;
+    public bool enBanquillo;
 
     void OnEnable()
     {
@@ -67,7 +68,7 @@ public class Unidad : MonoBehaviour
 
     void Update()
     {
-        if (!ColocadorTropas.enCombate || muerto || peleaTerminada || datos == null) return; // Añadimos que no se peleen mientras estamos preparandolos.
+        if (!ColocadorTropas.enCombate || muerto || enBanquillo || peleaTerminada || datos == null) return; // Añadimos que no se peleen mientras estamos preparandolos ni tampoco los que se encuentran en el banquillo.
 
         if (enemigo == null || enemigo.muerto)
         {
@@ -76,6 +77,7 @@ public class Unidad : MonoBehaviour
             if (enemigo == null)
             {
                 peleaTerminada = true;
+                // Indicamos que las unidades que están en el banquillo no pueden pelear.
                 Debug.Log("Equipo " + jugadorAlQuePertenece + " ha ganado: " + nombre + " se queda sin enemigos");
                 return;
             }
@@ -110,6 +112,7 @@ public class Unidad : MonoBehaviour
         {
             if (u == null || u.muerto) continue;
             if (u.jugadorAlQuePertenece == jugadorAlQuePertenece) continue;
+            if (u.enBanquillo) continue; // Le colocamos la u ya que estamos preguntando por otra unidad, sin la u estaríamos preguntando por nosotros mismos.
 
             float d = Vector3.Distance(transform.position, u.transform.position);
             if (d < menorDistancia)
@@ -184,11 +187,13 @@ public class Unidad : MonoBehaviour
         barraVida.GetComponent<Renderer>();
 
         if (jugadorAlQuePertenece == 1)
-        {
+        { // Asignamos el color azul para el equipo 1.
+            GetComponent<Renderer>().material.color = Color.blue;
             render.material.color = Color.blue;
         }
         else
-        {
+        { // Y el color rojo para el equipo 2.
+            GetComponent<Renderer>().material.color = Color.red;
             render.material.color = Color.red;
         }
     }

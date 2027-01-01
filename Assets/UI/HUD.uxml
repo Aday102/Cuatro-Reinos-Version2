@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <ui:Label name="labelOro" text="Oro: 10" style="font-size: 40px; color: rgb(255, 215, 0);" />
+    <ui:Label name="labelOro" text="Oro: 10" style="position: absolute; top: 10px; left: 16px; font-size: 40px; color: rgb(255, 215, 0);" />
+    <ui:Label name="labelVida" text="Vida: 40" style="position: absolute; top: 60px; left: 16px; font-size: 32px; color: rgb(255, 110, 110);" />
+    <ui:Label name="labelDia" text="Día 1" style="align-self: center; font-size: 30px; color: rgb(255, 255, 255);" />
+    <ui:Label name="labelFase" text="" style="align-self: center; font-size: 24px; color: rgb(255, 255, 255);" />
     <!-- Diseñamos el boton -->
     <ui:Button name="botonCombate" text="Empezar combate" style="font-size: 23px; color: rgb(176, 36, 5); align-self: center;"/>
     <!-- Carta1, Carta2 y Boton de refrescar -->

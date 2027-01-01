@@ -36,5 +36,7 @@ public class InterfazJuego : MonoBehaviour {
         labelOro.text = "Oro: " + oro;
     }
 
-
+    public void Escribir(string cartel, string texto) {
+        GetComponent<UIDocument>().rootVisualElement.Q<Label>(cartel).text = texto;
+    }
 }

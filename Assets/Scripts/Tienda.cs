@@ -50,7 +50,7 @@ public class Tienda : MonoBehaviour {
     }
 
     void Comprar(int indice) {
-        if (ColocadorTropas.enCombate) return;
+        if (GestorFases.faseActual != Fase.Preparacion) return;
 
         Unidad oferta = ofertas[indice];
         
@@ -76,6 +76,7 @@ public class Tienda : MonoBehaviour {
         cartas[indice].SetEnabled(false);
     }
     public void Vender(Unidad unidad) {
+        if (GestorFases.faseActual != Fase.Preparacion) return;
         interfaz.CambiarOro(unidad.datos.costeOro); //Devolvemos el coste de la unidad al jugador.
         arbitro.equipoAzul.Remove(unidad); // La quitamos de arbitro para que su casilla no cuente como ocupada.
         Destroy(unidad.gameObject); //Destruye su gameObject

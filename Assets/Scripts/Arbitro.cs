@@ -34,7 +34,6 @@ public class Arbitro : MonoBehaviour
     }
 
     public void IniciarCombate() {
-        // Desde aqui el arbitro llama a EmpezarCombate del colocador.
-        colocador.EmpezarCombate();
+        FindAnyObjectByType<GestorFases>().EmpezarCombate();
     }
 }

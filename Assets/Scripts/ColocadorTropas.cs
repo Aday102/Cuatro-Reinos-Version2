@@ -19,10 +19,7 @@ public class ColocadorTropas : MonoBehaviour {
     }
     void Update() {
 
-        if (enCombate) {
-            ComprobarFinal();
-            return;
-        }
+        if (GestorFases.faseActual != Fase.Preparacion) return;
 
 
         // El lanzamiento del rayo se coloca en el Update() porque se tiene que revisar en cada fotograma si se ha hecho click.
@@ -45,7 +42,7 @@ public class ColocadorTropas : MonoBehaviour {
             }            
         }
         else if (unidadCogida != null) {
-            // ---- Bloque de codigo para soltar el personaje ----
+            //Bloque de codigo para soltar el personaje
             if (Mouse.current.leftButton.wasReleasedThisFrame) { // Avisamos con el 'wasReleasedThisFrame' del momento que soltamos al personaje. 
                 Vector3 destino = posicionOriginal;
                 if (haTocado) {
@@ -79,10 +76,10 @@ public class ColocadorTropas : MonoBehaviour {
         }
 
         else if (Keyboard.current.spaceKey.wasPressedThisFrame) {
-            EmpezarCombate();
+            arbitro.IniciarCombate();
         }
     }
-    // ---- Definimos el metodo EstaLibre() ----
+    //Definimos el metodo EstaLibre()
     public bool EstaLibre(GameObject casilla) { // Devuelve true o false dependiendo de si esta libre o no
         float mitad = tablero.separacion / 2f;
 
@@ -96,7 +93,7 @@ public class ColocadorTropas : MonoBehaviour {
         }
         return true;
 }
-    // ---- Definimos el metodo MostrarCasillas() y EmpezarCombate() ----
+    //Definimos el metodo MostrarCasillas() y EmpezarCombate()
     void MostrarCasillas(bool visibles) { // Recorre nuestra lista cambiando true y false.
         foreach (GameObject casilla in tablero.casillas) {
         casilla.SetActive(visibles);
@@ -104,29 +101,29 @@ public class ColocadorTropas : MonoBehaviour {
 
     public void EmpezarCombate() {
         if (enCombate) return;
+
+        if (unidadCogida != null) {
+            unidadCogida.transform.position = posicionOriginal;
+            unidadCogida.GetComponent<Collider>().enabled = true;
+            unidadCogida.GetComponent<NavMeshAgent>().enabled = true;
+            unidadCogida = null;
+        }
+
         foreach (Unidad u in arbitro.equipoAzul) u.GuardarPosicion();
         foreach (Unidad u in arbitro.equipoRojo) u.GuardarPosicion();
         MostrarCasillas(false);
         enCombate = true;
     }
 
-    // ---- Definimos los metodos de TodosMuertos(), ComprobarFinal(), TerminarCombate() ----
-    bool TodosMuertos(List<Unidad> equipo) { // Repasa los equipos verificando si queda alguno vivo
+    //Definimos los metodos de TodosMuertos(), TerminarCombate()
+    public bool TodosMuertos(List<Unidad> equipo) { // Repasa los equipos verificando si queda alguno vivo
     foreach (Unidad u in equipo) {
         if (!u.enBanquillo && !u.EstaMuerto()) return false;
     }
         return true;
     }
 
-    void ComprobarFinal() { // Se queda comprobando si ya hay algún equipo caido.
-        if (IsInvoking(nameof(TerminarCombate))) return;
-
-        if (TodosMuertos(arbitro.equipoAzul) || TodosMuertos(arbitro.equipoRojo)) {
-            Invoke(nameof(TerminarCombate), 2f);
-        }
-    }
-
-    void TerminarCombate() { // Nos devuelve a la fase de preparación y enciende la rejilla.
+    public void TerminarCombate() { // Nos devuelve a la fase de preparación y enciende la rejilla.
         enCombate = false;
         foreach (Unidad u in arbitro.equipoAzul) u.Restaurar();
         foreach (Unidad u in arbitro.equipoRojo) u.Restaurar();

@@ -39,4 +39,9 @@ public class InterfazJuego : MonoBehaviour {
     public void Escribir(string cartel, string texto) {
         GetComponent<UIDocument>().rootVisualElement.Q<Label>(cartel).text = texto;
     }
+
+    public void MostrarFinal(string texto) {
+        Escribir("labelFinal", texto);
+        GetComponent<UIDocument>().rootVisualElement.Q<Label>("labelFinal").style.display = DisplayStyle.Flex;
+    }
 }

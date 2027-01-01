@@ -15,10 +15,12 @@ public class GestorFases : MonoBehaviour {
 
     public Unidad prefabCriatura;
     public DatosUnidades fichaCriatura;
+    public int botin = 3;
 
     private ColocadorTropas colocador;
     private Arbitro arbitro;
     private InterfazJuego interfaz;
+    private CalendarioPartida calendario;
 
     private int dia = 1;
     private float tiempo;
@@ -28,6 +30,7 @@ public class GestorFases : MonoBehaviour {
         colocador = FindAnyObjectByType<ColocadorTropas>();
         arbitro = FindAnyObjectByType<Arbitro>();
         interfaz = FindAnyObjectByType<InterfazJuego>();
+        calendario = FindAnyObjectByType<CalendarioPartida>();
 
         faseActual = Fase.Preparacion;
         tiempo = segundosPreparacion;
@@ -62,7 +65,7 @@ public class GestorFases : MonoBehaviour {
         interfaz.Escribir("labelDia", "Día " + dia);
 
         LimpiarEnemigos();
-        CrearCampamento();
+        CrearRivalDeHoy();
     }
 
     public void EmpezarCombate() {
@@ -81,6 +84,7 @@ public class GestorFases : MonoBehaviour {
 
         if (colocador.TodosMuertos(arbitro.equipoRojo)) {
             texto = "Has ganado";
+            if (calendario.dias[dia - 1] == TipoDia.Campamento) interfaz.CambiarOro(botin);
         } else if (colocador.TodosMuertos(arbitro.equipoAzul)) {
             texto = "Has perdido";
             PerderVida();
@@ -106,12 +110,55 @@ public class GestorFases : MonoBehaviour {
 
     void SiguienteDia() {
         colocador.TerminarCombate();
-        dia++;
-        EmpezarPreparacion();
+
+        if (vida == 0) {
+            interfaz.MostrarFinal("DERROTA");
+            enabled = false;
+        } else if (dia == 15) {
+            interfaz.MostrarFinal("VICTORIA");
+            enabled = false;
+        } else {
+            dia++;
+            EmpezarPreparacion();
+        }
     }
 
     bool HayUnEquipoMuerto() {
         return colocador.TodosMuertos(arbitro.equipoAzul) || colocador.TodosMuertos(arbitro.equipoRojo);
+    }
+
+    void CrearRivalDeHoy() {
+        switch (calendario.dias[dia - 1]) {
+            case TipoDia.Campamento:
+                interfaz.Escribir("labelRival", "Rival: Campamento");
+                CrearCampamento();
+                break;
+
+            case TipoDia.Bot:
+                CrearBot(calendario.BotAlAzar());
+                break;
+
+            case TipoDia.Jefe:
+                interfaz.Escribir("labelRival", "Rival: Jefe");
+                CrearRival(calendario.prefabJefe, calendario.fichaJefe, 0);
+                break;
+        }
+    }
+
+    void CrearBot(EjercitoRival bot) {
+        interfaz.Escribir("labelRival", "Rival: " + bot.name);
+
+        Unidad tropa = bot.Tropa(dia);
+        for (int i = 0; i < bot.Cantidad(dia); i++) {
+            CrearRival(tropa, tropa.datos, i * 2.5f - 5);
+        }
+    }
+
+    void CrearRival(Unidad prefab, DatosUnidades ficha, float z) {
+        Unidad rival = Instantiate(prefab, new Vector3(-6, 0.5f, z), Quaternion.identity);
+        rival.jugadorAlQuePertenece = 2;
+        rival.datos = ficha;
+        arbitro.equipoRojo.Add(rival);
     }
 
     void CrearCampamento() {

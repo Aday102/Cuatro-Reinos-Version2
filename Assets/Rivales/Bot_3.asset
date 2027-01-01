@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a4d16247a302a44b275f64ce909ca1, type: 3}
+  m_Name: Bot_3
+  m_EditorClassIdentifier: Assembly-CSharp::EjercitoRival
+  tropaPrincipio: {fileID: 4980635802530402800, guid: 09a69a8018d044d42a3c40586d24be12, type: 3}
+  cantidadPrincipio: 3
+  tropaMitad: {fileID: 4980635802530402800, guid: 6a8f1f964791af547ada7eae0344b665, type: 3}
+  cantidadMitad: 4
+  tropaFinal: {fileID: 4980635802530402800, guid: 53d4f5b17b96b2043bc77c149f338756, type: 3}
+  cantidadFinal: 5

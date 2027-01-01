@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4f8ddd18f6edf5419337f09c9235744, type: 3}
   m_Name: Ficha_Criatura
   m_EditorClassIdentifier: Assembly-CSharp::DatosUnidades
-  nombre: "Ladr\xF3n de Caminos "
+  nombre: "Ladr\xF3n de Caminos"
   tier: 0
   rol: 
   rasgo: 

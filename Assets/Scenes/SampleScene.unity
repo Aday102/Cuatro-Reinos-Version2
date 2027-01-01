@@ -1333,6 +1333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1791522522}
   - component: {fileID: 1791522521}
+  - component: {fileID: 1791522523}
   m_Layer: 0
   m_Name: GestorPartida
   m_TagString: Untagged
@@ -1359,6 +1360,7 @@ MonoBehaviour:
   oroBase: 5
   prefabCriatura: {fileID: 4980635802530402800, guid: 6821059de2de88c4db725ea3e07361ec, type: 3}
   fichaCriatura: {fileID: 11400000, guid: c87e5455f9f2e854ca082e4b619809b0, type: 2}
+  botin: 3
 --- !u!4 &1791522522
 Transform:
   m_ObjectHideFlags: 0
@@ -1374,6 +1376,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1791522523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791522520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 322c32c8370207f4597bb5375c948ea8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CalendarioPartida
+  dias: 000000000000000001000000010000000100000001000000020000000100000001000000010000000100000001000000010000000100000001000000i
+  bots:
+  - {fileID: 11400000, guid: 1a6d69385401d9c49a6cf533855d488a, type: 2}
+  - {fileID: 11400000, guid: df7c591d87b343e4da399db4ab26edfc, type: 2}
+  - {fileID: 11400000, guid: 2c3dc0dd998da1045bf3bda98f8f16c1, type: 2}
+  prefabJefe: {fileID: 4980635802530402800, guid: 95f78608cf409b047b8e43fb2eea0672, type: 3}
+  fichaJefe: {fileID: 11400000, guid: 18fb727ff80699e41af2a7b1f0e345c2, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
